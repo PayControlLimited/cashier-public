@@ -1,0 +1,8 @@
+export { deprecatedThemeTokens, legacyColourRoles, readThemeTokenVersion, isShadcnSemanticToken, isThemeCompatibilityInput, translateShadcnThemeVariables, resolvedPaletteRoles, shadcnSemanticTokens, } from './semanticTokens.js';
+export { legacyForegroundTokens, withLegacyForegroundValues } from './foregroundCompatibility.js';
+export type { ShadcnSemanticToken } from './semanticTokens.js';
+/** Resolve a configured theme as one local CSS recipe. Only omitted defaults
+ * affected by authored inputs are materialised; explicit values are untouched.
+ * Arbitrary ancestor/wrapper CSS retains native alias resolution semantics. */
+export declare function resolveConfiguredThemeDefaults(authored: Readonly<Record<string, string | number>>, scope?: 'cashier' | 'document', themeTokenVersion?: 1 | 2): Record<string, string | number>;
+export { applicationThemeVariables } from './applicationTheme.js';

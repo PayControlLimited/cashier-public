@@ -9,4 +9,3 @@ export declare const validateCashierPaymentContext: (value: unknown) => CashierC
 export declare const validateCashierOffers: (value: unknown) => CashierConfigurationIssue[];
 /** Shape-only validation for editors; complete configuration validates ownership. */
 export declare const validateCashierCheckoutDetails: (value: unknown) => CashierConfigurationIssue[];
-//# sourceMappingURL=purchaseValidation.d.ts.map

@@ -238,6 +238,8 @@ export type CashierPaymentDetailsScreenModel = CashierPresentationModelBase<'pay
     protectedSurfaceReady: boolean;
     protectedSurfaceLabel?: CashierPresentationText;
     canSubmit: boolean;
+    /** Whether the current payment flow offers a Back action. */
+    canGoBack?: boolean;
 }>;
 export type CashierPaymentConfirmationScreenModel = CashierPresentationModelBase<'paymentConfirmation'> & Readonly<{
     title: CashierPresentationText;
@@ -248,6 +250,8 @@ export type CashierPaymentConfirmationScreenModel = CashierPresentationModelBase
     protectedSurfaceReady: boolean;
     protectedSurfaceLabel?: CashierPresentationText;
     canConfirm: boolean;
+    /** Whether the current payment flow offers a Back action. */
+    canGoBack?: boolean;
 }>;
 export type CashierProviderActionState = 'automatic' | 'manual';
 export type CashierProviderActionScreenModel = CashierPresentationModelBase<'providerAction'> & Readonly<{
@@ -535,4 +539,3 @@ export type CashierExtensions = Readonly<{
     presentation?: CashierPresentation;
 }>;
 export {};
-//# sourceMappingURL=presentation.d.ts.map

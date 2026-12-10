@@ -1,4 +1,0 @@
-/** Compatibility mapping: canonical renderer-neutral field policy belongs to Core. */
-export { toFormString, toBoolean, toInputMap, buildInitialValues, isReadOnlyForm, hasMeaningfulValue, hasAnyError, withApplicableOverrides, applyFieldOverrides, overrideHiddenFieldIds, mergeReconciliationWrites, collectOverrideHiddenWrites, hasMissingRequiredFields, validatePaymentFields, localiseValidationMessages, localiseFieldOverrides } from '../../../cashier-core/src/index.ts';
-export type { PaymentFormValue, PaymentFormValues, LocalisedFieldValidation, TranslateKeysFn, LocalisedFieldOverride } from '../../../cashier-core/src/index.ts';
-//# sourceMappingURL=paymentFieldUtils.d.ts.map

@@ -1,3 +1,4 @@
+import { ShadcnSemanticToken } from '../_internal/theme/resolveDefaults.js';
 import { CashierOffer, CashierCheckoutDetails, CashierCheckoutState, CashierCheckoutUpdateRequest, CashierCheckoutUpdateResolution, CashierCheckoutUpdateRejection, CashierCheckoutCommandResult, CashierOfferSelectionChangedEvent, CashierFrozenOffer, CashierResolvedPriceComparison } from './offers.js';
 import { CashierExtensions, CashierContentStyle, CashierPresentationScreenId } from './presentation.js';
 export declare enum CashierMethods {
@@ -199,13 +200,14 @@ export type CashierPaymentSummaryEvent = {
 export type CashierLocale = Intl.Locale | string;
 export type CashierCurrency = NonNullable<Intl.NumberFormatOptions['currency']>;
 export type PayControlUiThemeTokenCategory = 'color' | 'space' | 'size' | 'radius' | 'shadow' | 'font' | 'motion' | 'opacity' | 'z';
-export type PayControlUiThemeCssVariableName = `--pc-${PayControlUiThemeTokenCategory}-${string}` | '--hf-font-family';
+export type PayControlUiThemeCssVariableName = ShadcnSemanticToken | `--pc-${PayControlUiThemeTokenCategory}-${string}` | '--hf-font-family';
 export type PayControlUiThemeTokenValue = string | number;
 export type PayControlUiThemeCssVariables = Partial<Record<PayControlUiThemeCssVariableName, PayControlUiThemeTokenValue>>;
 export type PayControlUiThemeCssDeclarationValue = string | number;
 export type PayControlUiThemeCssDeclaration = Partial<Record<string, PayControlUiThemeCssDeclarationValue>>;
 export type PayControlUiThemeCssObject = Record<string, PayControlUiThemeCssDeclaration | null>;
 export type PayControlUiTheme = {
+    themeTokenVersion?: 2;
     schemaVersion?: 1 | 2 | 3;
     name?: string;
     logoUrl?: string;
@@ -516,6 +518,8 @@ export type CashierHandle = {
     getCheckoutState?: () => CashierCheckoutState;
     /** @deprecated Use setOffers. */
     setBonuses: (bonuses: CashierBonusDefinition[] | undefined) => void;
+    /** Refresh scoped styles after a CSSOM edit; preserves protected field state. @since 1.8.0 */
+    refreshTheme?: () => void;
     setUser: (user: CashierUser | undefined) => void;
     setUserBalance: (userBalance: CashierUserBalance | undefined) => void;
     /** @deprecated Use selectOffer. */
@@ -584,6 +588,18 @@ export type CashierPaymentFormChangedEvent = {
     reason: 'submitted';
     state: null;
 };
+type KnownHostRiskContext = {
+    /** Session ID returned by the merchant's Breeze Risk SDK. */
+    breeze?: {
+        sessionId: string;
+    };
+    /** Device ID and provider-approved ISO date-time from the merchant's Coinflow integration. */
+    coinflow?: {
+        deviceId: string;
+        expiresAt: string;
+    };
+};
+type HostRiskContext = KnownHostRiskContext | (KnownHostRiskContext & Readonly<Record<string, Readonly<Record<string, string>> | KnownHostRiskContext[keyof KnownHostRiskContext]>>);
 export type CashierConfig = {
     /** @since 0.0.4 */
     merchantId: string;
@@ -709,18 +725,12 @@ export type CashierConfig = {
     /** @since 0.0.4 */
     extraAttributes?: Record<string, string>;
     /**
-     * Opaque provider context collected in the merchant's origin. Coinflow uses
-     * this only for card payins. The merchant supplies the provider-approved
-     * expiry; stale context blocks submission until the Cashier is recreated.
-     * Never include card data, credentials or a general fingerprint payload.
+     * Opaque risk signals collected in the merchant's origin. Cashier uses the
+     * fields named by the selected payment type's browser collectors. Missing or
+     * unusable signals are omitted. Supply only provider-approved identifiers.
      * @since 1.6.2
      */
-    hostRiskContext?: {
-        coinflow?: {
-            deviceId: string;
-            expiresAt: string;
-        };
-    };
+    hostRiskContext?: HostRiskContext;
     /**
      * Absolute HTTPS URL the payer is sent to once the payment flow is finished,
      * sent on payment creation. Set it when a provider opens a window of its own
@@ -784,6 +794,13 @@ export type CashierConfig = {
     /** @since 0.0.4 */
     uiTheme?: CashierTheme;
     /**
+     * Colour mode for PayControl defaults. Explicit merchant colours retain their
+     * authored values. System follows the browser preference. When omitted, a
+     * fixed canvas colour determines the mode, with light as the fallback.
+     * @since 1.8.0
+     */
+    uiColorScheme?: 'calculated' | 'light' | 'dark' | 'system';
+    /**
      * Trusted CSS text resolved by an owning Backoffice/Playground loader from
      * uiTheme.cssUrl. Standalone Cashier never fetches CSS URLs by itself.
      * @since 1.5.0
@@ -828,4 +845,3 @@ export type CashierConfig = {
     /** @since 1.5.1 */
     onPaymentFormChanged?: (event: CashierPaymentFormChangedEvent) => void | Promise<void>;
 };
-//# sourceMappingURL=CashierConfig.d.ts.map

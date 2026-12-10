@@ -9,4 +9,3 @@ export type { CashierDiscount, CashierSavingAllocation, CashierPriceComparison, 
 export type { CashierPaymentContextV4 } from './types/CashierConfig.js';
 export { validateCashierOffers, validateCashierCheckoutDetails } from './utils/purchaseValidation.js';
 export type { CashierValueRule } from './types/CashierConfig.js';
-//# sourceMappingURL=purchase.d.ts.map

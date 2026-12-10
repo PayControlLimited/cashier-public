@@ -1,5 +1,5 @@
 /* CASHIER_CORE_CRYPTO_SELECT=0 */
-//#region src/types/CashierConfig.ts
+// src/types/CashierConfig.ts
 var e = /* @__PURE__ */ function(e) {
 	return e.PAYIN = "payin", e.PAYOUT = "payout", e.VERIFY = "verify", e;
 }({}), t = /* @__PURE__ */ function(e) {
@@ -13,5 +13,4 @@ var e = /* @__PURE__ */ function(e) {
 }({}), a = /* @__PURE__ */ function(e) {
 	return e.BUTTON = "button", e.TEXT = "text", e;
 }({});
-//#endregion
 export { r as CashierBonusesStyle, r as CashierOffersStyle, n as CashierComboViewPaymentTypesMode, t as CashierLayoutListType, e as CashierMethods, i as CashierSuggestAction, a as CashierSummaryActionType };

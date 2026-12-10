@@ -96,4 +96,3 @@ export type CashierFrozenOffer = Readonly<{
     }>;
     couponCode?: string;
 }>;
-//# sourceMappingURL=offers.d.ts.map

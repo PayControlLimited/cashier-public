@@ -1,6 +1,6 @@
 {
   "name": "@paycontrollimited/cashier",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "license": "SEE LICENSE IN LICENCE.md",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,6 +12,7 @@
     "dist/index.d.ts",
     "dist/server.d.ts",
     "dist/types/CashierConfig.d.ts",
+    "dist/_internal/theme/**/*.d.ts",
     "dist/types/presentation.d.ts",
     "styles.d.ts",
     "package.json",
@@ -54,16 +55,20 @@
     }
   },
   "nx": {
+    "implicitDependencies": [
+      "frontend-build-tooling"
+    ],
     "tags": [
       "publishable"
     ],
     "targets": {
       "build": {
         "options": {
-          "command": "CASHIER_CORE_CRYPTO_SELECT=0 vite build"
+          "command": "tsc --build tsconfig.lib.json --emitDeclarationOnly && CASHIER_CORE_CRYPTO_SELECT=0 vite build"
         },
         "outputs": [
-          "{projectRoot}/dist"
+          "{projectRoot}/dist",
+          "{projectRoot}/out-tsc"
         ]
       },
       "build-core-crypto-select": {

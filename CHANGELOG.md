@@ -2,6 +2,188 @@
 
 ## Unreleased
 
+## 1.8.0
+
+### Added
+
+- Use `hostRiskContext` to pass merchant-collected risk signals for the
+  collectors enabled in `payment_types`, including Breeze risk sessions for
+  card payins. Supply `hostRiskContext.breeze.sessionId` before mounting Cashier.
+- Set `--pc-background-button-primary-image`,
+  `--pc-background-button-primary-disabled-image` or
+  `--pc-background-suggested-amount-active-image` in `uiTheme` to add gradients
+  to primary buttons and the selected suggested amount.
+- Set `--pc-color-semantic-surface-foreground` in `uiTheme` to choose the
+  foreground on solid status surfaces independently of inline status colours.
+- Offer Google Pay for eligible deposits in React and Custom Element checkouts.
+  Cashier uses Google's official button and the Payment API's `TEST` or
+  `PRODUCTION` configuration. The payment uses the amount and currency approved
+  in the Google Pay sheet. The button style follows the footer's contrast.
+  Cashier keeps the wallet button in place while checking availability and
+  awaiting approval.
+- Configure the palette with shadcn-compatible `uiTheme` variables. In the
+  current palette, `--pc-color-primary` fills the main action and
+  `--pc-color-secondary` fills supporting actions. `--pc-color-brand` and
+  `--pc-color-brand-foreground` set the brand pair. Set `uiTheme.themeTokenVersion`
+  to `2` or supply a primary or secondary foreground to identify this palette.
+  Use `--primary` or `--secondary` when overriding one role by itself.
+- Use `uiColorScheme` to select `light`, `dark`, `system` or `calculated`. The
+  default, `calculated`, uses a fixed, opaque theme background and falls back
+  to light. Explicit merchant colours retain their values.
+- Customise shared insets and stack and inline gaps in `uiTheme`.
+  `--pc-space-layout-factor` scales their lengths, and
+  `--pc-space-layout-factor-compact` also scales narrow layouts below `36rem`
+  of Cashier width. Exact component overrides, including zero, take precedence.
+- Call `refreshTheme()` on the Cashier handle or Custom Element after changing
+  scoped CSS. It refreshes the theme without replacing the payment form.
+- Custom payment details and confirmation screens can read `model.canGoBack`
+  to display Back only when the current flow offers it.
+
+### Changed
+
+- Missing, invalid or expired Coinflow host context falls back to the
+  merchant-loaded nSure SDK when available. If no device ID is available,
+  Cashier submits the payment for routing without it.
+- Unbranded card details in Combo View use the standard payment form panel.
+- Deposit bonus previews show a labelled reward row in the secondary tint.
+- Bonus messages use standard text size when the progress bar is hidden.
+- Cashier guidance and pending-withdrawal prompts use the Secondary Tinted
+  palette. Prompts use success colours for completed actions and danger colours
+  for errors. Payment selection and suggestions after a failed payment display
+  the payment method's logo on the same guidance surface as the payment details
+  prompt.
+  Filled icons and progress graphics align with the payment list's media column.
+- Branded cards tint network colours with the Cashier theme. Fields and
+  network marks follow the card's local colour scheme.
+  Field borders match the standard inputs' contrast, and placeholders use the
+  standard colour mix with the card's fill and text colours. Validation labels
+  and messages share a contrast-adjusted error colour with the default
+  invalid outline, including after focus leaves Hosted Fields. Stock card
+  surfaces limit brightness to keep validation text recognisably red. Custom
+  card and field colours take precedence. Set
+  `--pc-color-input-error-foreground` in a card brand's theme scope to set the
+  validation text colour for both native and hosted fields.
+- Invalid inputs keep their error border when blurred. Focus rings follow
+  keyboard focus.
+- Buttons show a thin edge and translucent halo on keyboard focus. Explicit
+  button focus ring colour and size settings take precedence.
+- Cashier styles scope their CSS reset to PayControl elements in React and
+  Custom Element integrations. Apply your own reset if your host page relied
+  on Cashier's reset for its controls or typography.
+- Selectable payment rows and picker triggers expose native buttons, allowing
+  embedded fields, links and actions to work independently. For styles that
+  target `[role="button"]` or `[aria-expanded]` on a row or trigger container,
+  use the `data-pc-interactive` and `data-pc-expanded` hooks. Browser automation
+  can select the visible label or the button by its accessible name.
+- Standalone payment details show the editable amount and suggestions before
+  the bonus or offer picker and other payment fields. Checkout summaries align
+  with neighbouring panels, and accordion summaries use the same inset as
+  their expanded forms. Checkout item lists and accordion summaries use closer
+  spacing between rows.
+- Unselected suggested amounts use the same panel-derived neutral fill as
+  payment inputs. Suggested Amount colour overrides still apply, and the
+  selected suggestion uses Primary by default. Disabled suggestions use a
+  softer label colour.
+- Empty payment fields use a softer calculated placeholder colour in Cashier
+  and Hosted Fields. Custom input and card placeholder colours take precedence.
+- Cashier uses the shared PayControl Card, input focus and Accent colours by
+  default. Merchant theme overrides and Cashier's corner radii still apply.
+- Cashier uses smaller panel insets on narrow embeds and scales headings with
+  its width. Sticky headings remain close in size to their expanded state.
+  Branded saved-card forms have a taller minimum height for the card brand and
+  security-code field. Saved and new card fields align with neighbouring panels.
+- When the balance badge is hidden, Deposit and Withdraw use equal-width tabs
+  that wrap long labels. Keyboard arrows move focus, and Enter or Space
+  activates the focused tab. When the balance is shown, it stays beside the
+  method switcher on narrow screens when both controls fit.
+- Payment notifications and styled checkout messages share the interactive
+  prompt surface and padding. Messages without a configured size use the
+  notification text size and line height. Notification text uses the
+  configured semantic foreground, with older Panel colours as fallbacks.
+- Payment lists, grids, accordions and pickers share themed hover and border
+  defaults. Light themes give selectable rows and the suggested payment card a
+  more visible hover colour. Neutral buttons derive their hover colour from
+  their own fill and foreground. Status surfaces derive their colours from the
+  status accent. Card defaults to the canvas colour and respects an explicit
+  Card colour, Muted colour or configured canvas. The base corner radius is
+  `0.45rem`.
+- Use `foreground` theme roles for text and icons. A `foreground` value takes
+  precedence over its corresponding `text` role in the same theme or CSS scope.
+- Checkout uses offer terminology and falls back to merchant translations under
+  existing bonus and CTA keys.
+
+### Deprecated
+
+- Enable the `coinflow` collector in `payment_types` for all merchants and
+  environments that can route card payins to Coinflow. The legacy device ID
+  collection path for card payins without a matching descriptor is deprecated.
+
+### Fixed
+
+- Cashier bottom drawers slide in and out with a coordinated backdrop fade.
+  Drag the compact header to dismiss the drawer. Pickers keep their header
+  within the Cashier preview when their content scrolls. Use
+  `--pc-motion-duration-drawer-enter` and `--pc-motion-duration-drawer-exit`
+  to set the panel and backdrop timing together.
+- Bonus terms text aligns with the drawer title.
+- Escape closes the Bonus terms drawer and returns focus to the bonus picker.
+- Return to payment selection when going Back from a declined payment's retry
+  form, and keep Back within the selected method after switching between Deposit
+  and Withdraw.
+- Unavailable payment methods and saved cards keep their full logo size in
+  grid layouts while retaining the dimmed styling.
+- Suggested payment methods on the failed-payment summary use the same logo
+  sizing as the payment method list.
+- Saved card forms use the detected network logo when the API supplies the
+  standard generic card logo, including from a versioned static release.
+  Custom artwork still takes precedence.
+- Branded card fields keep input text and placeholders readable on the field
+  fill, including when a theme sets the fill alone. Resting fields sit closer
+  to the card colour. Validation messages and outlines use the theme's error
+  hue at a shade chosen for contrast with the card.
+- An attached fee summary shares the amount panel's outer border colour.
+- Standalone plain checkout messages use the same theme padding as notifications.
+- The checkout clears “All set” as soon as the amount becomes invalid. The
+  amount limit message still waits briefly while the payer types.
+- Disabled amount suggestions and the pending-withdrawal dismiss button hover
+  retain their theme colours in Chromium.
+- Payers can switch payment types in the combo picker while correcting an
+  editable amount. Cashier validates the amount for the selected type before
+  submission.
+- Choosing a suggested withdrawal amount validates it immediately. Payers
+  can submit an otherwise complete form without refocusing the amount field.
+- Selectable payment lists show an eligible preselected bonus's awards before
+  the payment details open. Back preserves an explicit bonus choice for the
+  selected payment type, including choosing no bonus. Choosing a different
+  payment type can apply that type's own eligible default.
+- Cashier hides Back when a locked amount opens the only eligible payment type
+  directly, and keeps it hidden while the payment result loads.
+- Fixed payment controls and the picker stay clear of scrolled content. The
+  fades appear only where more content can scroll into view, and clear at the
+  edges and over pinned headings or interactive prompts. Scroll gestures over
+  the fixed controls also scroll the form.
+- A checkout with no available payment types hides amount entry and its payment
+  action. If payment types fail to load, Cashier offers a retry action using
+  the error prompt's colour. Loading indicators contrast with the disabled
+  button fill during payment processing.
+- Card branding stays stable during brief changes in brand detection and
+  returns to the neutral palette when the brand remains unresolved. Renaming a
+  saved card preserves its configured security-code footer logo.
+- Card fields, their loading indicators and Hosted Fields use the active card
+  input colours, including dark card panels inside light checkouts and under
+  strict Content Security Policy. Cashier sends compiled theme CSS only to
+  Hosted Fields receivers that advertise support.
+- Theme updates to a Custom Element preserve payer overrides for an equivalent
+  offer catalogue. A new anonymous session clears the previous payer's overrides
+  even when the host reuses its configuration object.
+- Review messages retain the amount when a payer changes to a type whose form
+  has no amount field, including Flexepin. Summary values use the row's semantic
+  colour. The Withdrawable row highlights and clears alongside the insufficient
+  balance error while editing a withdrawal amount.
+- Dropdowns preserve focus when payers move on after making a selection.
+  Single-choice controls work by pointer and keyboard inside dialogs. Closing
+  a payment drawer preserves its parent form.
+
 ## 1.7.2
 
 ### Added
@@ -159,7 +341,7 @@
 ### Deprecated
 
 - Bonus-named configuration, styles, callbacks and handle methods are superseded
-  by their offer equivalents. Existing bonus integrations, selectors and theme
+  by their [offer equivalents](README.md#legacy-bonus-migration). Existing bonus integrations, selectors and theme
   tokens remain supported through compatibility adapters. Invalid individual
   legacy bonus awards are skipped without disabling payment; strict atomic
   validation applies to new offers and presentation elements.
@@ -331,7 +513,7 @@
 
 - Deprecated the unused `paymentStatus` and `redirect` fields on
   `CashierPaymentCreatedResponse`. `onPaymentCreated` provides the payment ID;
-  use `onPaymentUpdated` or `onPaymentFinished` for status and redirect details.
+  use [`onPaymentUpdated` or `onPaymentFinished`](README.md#payment-callbacks) for status and redirect details.
 
 ### Fixed
 
@@ -392,7 +574,7 @@
 
 ### Deprecated
 
-- Deprecated `CashierPaymentSummaryResponse.messages` in favour of `displayMessages`; legacy Payment API responses remain supported.
+- Deprecated `CashierPaymentSummaryResponse.messages` in favour of [`displayMessages`](README.md#summary-display-messages); legacy Payment API responses remain supported.
 
 ### Fixed
 
@@ -427,8 +609,8 @@
 
 ### Deprecated
 
-- Deprecated `CashierBonus.maxBonus` and `CashierBonus.maxBonusPercentage` in favour of `CashierBonus.awards` currency awards. Both legacy fields remain supported as fallback metadata.
-- Deprecated `uiCancelPendingPayout`; use `uiSuggestAction` with `onPendingPayout:cancel` instead.
+- Deprecated `CashierBonus.maxBonus` and `CashierBonus.maxBonusPercentage` in favour of [`CashierBonus.awards` currency awards](README.md#offers-and-pricing). Both legacy fields remain supported as fallback metadata.
+- Deprecated `uiCancelPendingPayout`; use [`uiSuggestAction` with `onPendingPayout:cancel`](README.md#legacy-action-migration) instead.
 
 ### Fixed
 

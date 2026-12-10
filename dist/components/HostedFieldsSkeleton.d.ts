@@ -1,9 +1,0 @@
-import { LocalisedPaymentTypeField } from '../types/payment.js';
-type LocalisedHostedFieldEntry = LocalisedPaymentTypeField | readonly LocalisedPaymentTypeField[];
-type HostedFieldsSkeletonProps = {
-    fields: readonly LocalisedHostedFieldEntry[];
-    className?: string;
-};
-export default function HostedFieldsSkeleton({ fields, className, }: HostedFieldsSkeletonProps): import('react').JSX.Element;
-export {};
-//# sourceMappingURL=HostedFieldsSkeleton.d.ts.map
