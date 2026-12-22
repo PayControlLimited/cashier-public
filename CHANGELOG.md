@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+## 1.8.2
+
+### Added
+
+- Support for four-letter cryptocurrency codes `USDT`, `USDC` and `DOGE` in
+  checkout updates and price comparisons.
+- Payment types passed to callbacks can include `adjustments`, showing the
+  estimated effect of fees and discounts on `amount` and `transactionAmount`.
+
+### Changed
+
+- When the Payment API provides `adjustments`, payin and payout totals include
+  all estimated fees and discounts. Payout limits and remaining balances reflect
+  the estimated amount deducted from the balance. Existing calculations apply
+  when `adjustments` is absent.
+- Cryptocurrency amounts display the currency code after the amount. BTC amounts
+  no longer display unnecessary trailing zeros. Set
+  `currencyFormatOptions.minimumFractionDigits` to `8` to retain the previous
+  formatting.
+- Invalid currency codes or incompatible `currencyFormatOptions` now produce a
+  loading error. Invalid formatting options in a fetched `cashierConfig` are
+  ignored while other valid settings are retained.
+- Cashier now resolves its colour palette within the checkout. Move palette,
+  depth and dropdown item colour overrides from `:root` or a parent element to
+  `.pc-cashier__root` or `uiTheme.variables`. Inherited `--pc-color-border`
+  overrides remain supported.
+
+### Fixed
+
+- Fees, totals, item prices and price comparisons use the correct currency
+  precision. Google Pay accepts valid decimal amounts in currencies such as HUF,
+  COP and IDR.
+- Bonus top-ups use the exact amount needed to claim the full bonus, consistently
+  across the prompt, `onBonusToppedUp` and payment. Ineligible top-ups are no
+  longer offered, and partial claims display the correct percentage.
+- Setting only a minimum or maximum number of fraction digits no longer hides
+  item prices or prevents payment.
+- Complex themes no longer leave card fields stuck loading.
+- Dropdowns respect the checkout’s colour scheme, and scoped CSS colour
+  references follow the configured theme version.
+- Suggested amounts adapt to available space, and focused fields remain visible
+  when the checkout shrinks without scrolling the host page.
+
 ## 1.8.1
 
 ### Fixed

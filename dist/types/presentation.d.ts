@@ -362,14 +362,15 @@ export type CashierHeaderSlotModel = Readonly<{
     hasLeading: boolean;
     hasTrailing: boolean;
 }>;
-export type CashierHeaderSlotActions = Readonly<Record<never, never>>;
+type EmptySlotActions = Readonly<Record<never, never>>;
+export type CashierHeaderSlotActions = EmptySlotActions;
 export type CashierProgressSlotModel = Readonly<{
     label: CashierPresentationText;
     currentStep: number;
     stepCount: number;
     value: number;
 }>;
-export type CashierProgressSlotActions = Readonly<Record<never, never>>;
+export type CashierProgressSlotActions = EmptySlotActions;
 export type CashierMethodSwitcherSlotModel = Readonly<{
     revision: number;
     busy: boolean;
@@ -385,7 +386,7 @@ export type CashierMethodSwitcherSlotActions = Readonly<{
     select: CashierPresentationAction<readonly [method: `${CashierMethods}`]>;
 }>;
 export type CashierPaymentTypeItemSlotModel = CashierPresentationPaymentType;
-export type CashierPaymentTypeItemSlotActions = Readonly<Record<never, never>>;
+export type CashierPaymentTypeItemSlotActions = EmptySlotActions;
 export type CashierProviderActionPromptSlotModel = Readonly<{
     state: 'automatic' | 'manual';
     title: CashierPresentationText;
@@ -398,7 +399,7 @@ export type CashierProviderActionPromptSlotActions = Readonly<{
 export type CashierSummaryDetailsSlotModel = Readonly<{
     fields: readonly CashierPresentationSummaryField[];
 }>;
-export type CashierSummaryDetailsSlotActions = Readonly<Record<never, never>>;
+export type CashierSummaryDetailsSlotActions = EmptySlotActions;
 export type CashierSummaryActionItemModel = Readonly<{
     id: string;
     label: CashierPresentationText;

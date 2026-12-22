@@ -1,5 +1,5 @@
-export { deprecatedThemeTokens, legacyColourRoles, readThemeTokenVersion, isShadcnSemanticToken, isThemeCompatibilityInput, translateShadcnThemeVariables, resolvedPaletteRoles, shadcnSemanticTokens, } from './semanticTokens.js';
-export { legacyForegroundTokens, withLegacyForegroundValues } from './foregroundCompatibility.js';
+export { deprecatedThemeTokens, legacyColourRoles, readThemeTokenVersion, isShadcnSemanticToken, isThemeCompatibilityInput, translateShadcnThemeVariables, translateThemeVariableReferences, resolvedPaletteRoles, shadcnSemanticTokens, } from './semanticTokens.js';
+export { withLegacyForegroundValues } from './foregroundCompatibility.js';
 export type { ShadcnSemanticToken } from './semanticTokens.js';
 /** Resolve a configured theme as one local CSS recipe. Only omitted defaults
  * affected by authored inputs are materialised; explicit values are untouched.

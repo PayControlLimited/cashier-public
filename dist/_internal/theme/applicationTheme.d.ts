@@ -14,7 +14,6 @@ export declare const payControlPalette: {
     readonly brandForeground: "#0D0D0D";
     readonly selection: "light-dark(color-mix(in oklab, var(--pc-resolved-theme-background), var(--pc-color-brand) 22%), color-mix(in oklab, var(--pc-resolved-theme-background), var(--pc-color-brand) 13%))";
     readonly destructive: "light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216))";
-    readonly secondaryChartLightness: readonly [0.556, 0.439, 0.371, 0.269];
 };
 export declare const tailwindStatusAccents: {
     readonly success: {
@@ -42,8 +41,14 @@ export declare const tailwindStatusAccents: {
         readonly darkText: "oklch(0.145 0 0)";
     };
 };
+export declare const chartStrengths: readonly [1, 0.75, 0.5, 0.25, 0];
+export declare function chartToneFallback(strength: number): string;
+export declare const chartPalette: {
+    [k: string]: string;
+};
 export declare const focusBorder: string;
 export declare function relativeColour(modern: string, fallback: string): string;
+export declare function rampColour(modern: string, fallback: string): string;
 /** Shared authoring chrome, outside the independently scoped checkout. */
 export declare const applicationThemeVariables: {
     readonly '--pc-radius-factor': "0";

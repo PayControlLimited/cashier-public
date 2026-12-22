@@ -52,6 +52,7 @@ export declare const isThemeCompatibilityInput: (name: string) => boolean;
  * primary or secondary still carries its historical meaning without other
  * evidence, since those names are shared by both palettes. */
 export declare function readThemeTokenVersion(authored: Readonly<Record<string, unknown>>): 1 | 2;
+export declare function translateThemeVariableReferences(value: string, themeTokenVersion: 1 | 2): string;
 /** Translate aliases within their original declaration block. */
 export declare function translateShadcnThemeVariables<T>(authored: Readonly<Record<string, T>>, themeTokenVersion?: 1 | 2): Record<string, T>;
 export declare function resolveAuthoredSemanticThemeVariables(authored: Readonly<Record<string, string | number>>, themeTokenVersion?: 1 | 2): Record<string, string | number>;

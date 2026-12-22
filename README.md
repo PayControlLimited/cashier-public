@@ -120,6 +120,12 @@ component font tokens retain their more specific overrides. Removing the
 instance font configuration restores inheritance. Cashier does not reset the
 host document's typography.
 
+Cashier resolves complex theme colours for secure card fields in the active
+colour scheme. If card fields become unavailable after a custom theme update,
+try the default theme and check for unusually long custom property values.
+Keep unrelated application data out of `--pc-*` and `--hf-*` variables.
+Reapply a smaller `uiTheme` to restore the fields without restarting checkout.
+
 > **Note:** Cashier is rendered as part of your page, so your global CSS can style Cashier elements. If your app uses global selectors like `button`, `input`, `select`, or `textarea`, scope them to your app area or exclude Cashier (`#cashier-root` for React wrappers, `pc-cashier` for web-component usage).
 >
 > ```css
@@ -1164,9 +1170,11 @@ Cashier shows a progress bar by default.
 | Concern | Behaviour |
 | --- | --- |
 | Fees | `direction: 'add'` displays an unsigned fee; `deduct` displays a minus sign. With `uiShowFees`, payin combo/form/confirm summaries show `Fee` and, when it changes the entered amount, `Total`. Before amount entry the total is zero. |
-| Payout balances | Supplying `user.balance` and `user.withdrawableBalance` enables the withdrawable ceiling. A tighter balance produces `error.insufficient_balance`; method limits keep their own errors. |
-| Payout summaries | Combo and editable forms show `Withdrawable` and `Locked`; summaries show `Remaining balance`. Locked is balance minus withdrawable, and remaining is withdrawable minus the entered amount, both clamped at zero. Before amount entry, remaining equals withdrawable. |
-| Payout fees | `You will receive` equals the entered amount for added fees and subtracts deducted fees. `uiShowFees` controls the separate `Fee` row. Fees do not change the remaining-balance calculation. |
+| Payout balances | Supplying `user.balance` and `user.withdrawableBalance` enables the withdrawable ceiling: the largest payout whose estimated debit fits in the withdrawable balance. The estimate does not know the amount, so a payout can be refused although its fee would not apply at that amount. A tighter balance produces `error.insufficient_balance`; method limits keep their own errors. |
+| Payout limits | Method limits apply to the estimated debit. Cashier shows and checks them as the amounts a payer can enter: with a fee of 5 EUR on top, a maximum of 1,000 EUR becomes 995 EUR. Presentation models carry the same range; payment types passed to callbacks keep the Payment API's `limits`. |
+| Payout summaries | Combo and editable forms show `Withdrawable` and `Locked`; summaries show `Remaining balance`. Locked is balance minus withdrawable, and remaining is withdrawable minus the estimated debit, both clamped at zero. Before amount entry, remaining equals withdrawable. |
+| Payout fees | An added fee is taken from the balance on top of the entered amount; a deducted fee lowers `You will receive`, which the accordion, the separate payment form and the confirmation step show and the combo view does not. `uiShowFees` controls the separate `Fee` row. |
+| Estimated totals | Totals, remaining balance, payout limits and the payout ceiling use the `adjustments` of the payment type, which cover all its fees and discounts. They are an estimate: fees and discounts are calculated again when the payment is processed. No total is shown when nothing is left to charge or pay out. Without `adjustments`, totals use the single `fee`, and the limits and balance calculations use the entered amount. |
 | Balance refresh | `setUserBalance` updates only balance fields; `undefined` clears that runtime override. The host remains the balance authority. |
 | Summary actions | Omit `summaryActions` for the default Back button; `{ items: [] }` removes actions. Items support guarded restart, safe links and text. `paymentStatuses` filters results; automatic layout stacks more than two buttons or any text action. |
 | Card presentation | `uiCardBrand` enables the branded card shell/footer; disabling it uses plain form styling. |
@@ -1216,6 +1224,8 @@ configuration:
   `maximumFractionDigits: 20` keeps small positive amounts visible; an explicit
   precision setting controls display rounding without changing the payment
   amount.
+  Crypto currency amounts show two decimals, and more only when the amount has
+  them, unless `minimumFractionDigits` is set.
 - When a payment type declares an `amount` field, payment requires a valid
   decimal greater than zero, including when its minimum is absent or zero,
   the field is hidden, or the amount is locked. Supported positive fractions

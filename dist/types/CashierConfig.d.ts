@@ -104,6 +104,17 @@ export type CashierPaymentType = {
         value?: string;
         direction?: 'add' | 'deduct';
     };
+    /** Estimated change to the payment's amounts from all fees and discounts. */
+    adjustments?: {
+        amount: {
+            percentage: string;
+            fixed: string;
+        };
+        transactionAmount: {
+            percentage: string;
+            fixed: string;
+        };
+    };
     lastSuccessful?: Date;
 };
 export type CashierRedirectData = {
