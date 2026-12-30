@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 1.8.3
+
+### Fixed
+
+- Fixed a crash when opening Cashier on an iPhone running Safari 18.1.
+- Bottom drawers now follow the original grab point when dragged down by
+  the handle or header, with less stutter on long payment method lists.
+- Solid primary buttons keep a visible border at rest, on hover and while
+  pressed when the button and its background are both near white or both
+  near black. Payment buttons preserve readable label contrast on hover
+  and press. An explicit button border still wins.
+- Changing payment method logo sizes no longer resizes bonus progress rings
+  or icons in Cashier prompts.
+- Payment forms now respect the theme's spacing between the amount, bonus
+  picker and payment details when embedded on pages without Tailwind CSS.
+- Long payment method lists now scroll to the last option in the combo
+  view picker on those pages.
+- Opening a dropdown in an embedded checkout could scroll the host page
+  and close the dropdown before the customer released the mouse button.
+
 ## 1.8.2
 
 ### Added

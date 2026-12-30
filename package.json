@@ -1,6 +1,6 @@
 {
   "name": "@paycontrollimited/cashier",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "license": "SEE LICENSE IN LICENCE.md",
   "type": "module",
   "main": "./dist/index.js",
@@ -64,7 +64,7 @@
     "targets": {
       "build": {
         "options": {
-          "command": "tsc --build tsconfig.lib.json --emitDeclarationOnly && CASHIER_CORE_CRYPTO_SELECT=0 vite build"
+          "command": "bun run --bun --no-env-file --no-install tsc --build tsconfig.lib.json --emitDeclarationOnly && CASHIER_CORE_CRYPTO_SELECT=0 bun run --bun --no-env-file --no-install vite build"
         },
         "outputs": [
           "{projectRoot}/dist",
@@ -75,7 +75,7 @@
         "executor": "nx:run-commands",
         "options": {
           "cwd": "libs/cashier",
-          "command": "CASHIER_CORE_CRYPTO_SELECT=1 vite build"
+          "command": "CASHIER_CORE_CRYPTO_SELECT=1 bun run --bun --no-env-file --no-install vite build"
         },
         "dependsOn": [
           "^build"
